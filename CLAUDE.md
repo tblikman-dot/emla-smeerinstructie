@@ -71,8 +71,7 @@ gedaan.** Doe het in één keer en met de toetsen ernaast, niet half.
 ## Beelden van arm en schouder
 
 De arts is tevreden over de beenbeelden; arm en schouder horen er precies zo uit
-te zien. Klaar: bovenarm voor, bovenarm achter, onderarm binnenzijde. Nog te
-maken: handpalm en duimmuis, schouder en borst, bovenrand van de schouder.
+te zien. Alle zes regio's hebben een beeld; dit is het recept voor een volgende.
 
 - **Stijl:** één los lichaamsdeel, gladde warme oranjebruine huid, zacht licht,
   wit vlak, doorschijnend paarsroze vlak met scherpe rand waar het reliëf
@@ -81,6 +80,9 @@ maken: handpalm en duimmuis, schouder en borst, bovenrand van de schouder.
   vingers omlaag: duim links in beeld. Handrug: duim rechts. Vooraanzicht van de
   romp: rechterschouder links in beeld. Achteraanzicht: rechts in beeld.
 - **Nakijken per beeld:** kant, vijf vingers, en het vlak klopt met de zin.
+- **Kleur:** elk nieuw beeld door `tests/kleur_gelijk.py <uitmap> <beeld>`, zodat
+  huid en paars gelijk zijn aan de rest; nameten met `kleur_meten.py`. Niet voor
+  de lies: het paars loopt daar zacht uit.
 - **Maat:** 470 x 1100 webp voor een hele arm; alleen witte rand eraf.
 
 ## Bij elke wijziging

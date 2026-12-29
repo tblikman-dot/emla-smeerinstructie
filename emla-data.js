@@ -47,8 +47,10 @@
 // HERKOMST VAN DE FOTO'S: aangeleverd door de gebruiker, eigen materiaal; het paarse
 // vlak zit al op de foto. De drie voetbeelden zijn renders, de vijf beenfoto's
 // zijn fotografie. Zeven beelden tonen de RECHTERkant; de voetzool toont als
-// enige de LINKERvoet (zie de aantekening bij die regio). De foto's gaan er ONBEWERKT in: alleen verkleind, niet
-// bijgesneden. Bij de drie voetbeelden is alleen de witte rand eromheen
+// enige de LINKERvoet (zie de aantekening bij die regio). De foto's zijn alleen verkleind, niet
+// bijgesneden. Op verzoek zijn huid en paars van alle beelden daarna op een
+// kleur gebracht (tests/kleur_gelijk.py); vorm en reliëf zijn niet aangeraakt.
+// De lies is onbewerkt: het paars loopt daar zacht uit en kreeg anders een rand. Bij de drie voetbeelden is alleen de witte rand eromheen
 // weggehaald - geen inhoud, geen been, geen voet. Dat
 // is een uitdrukkelijke afspraak — het hele been hoort in beeld te blijven, en
 // alle vijf de foto's hebben daardoor dezelfde uitsnede en schaal. Snijd er dus
@@ -221,14 +223,13 @@
     // schrappen of aanvullen wat niet klopt. De spiernamen staan alleen bij
     // 'arts' (keuzescherm), nooit op het briefje.
     //
-    // Bovenarm voor, bovenarm achter en onderarm hebben een eigen beeld van de
-    // RECHTERarm: gemaakte beelden (geen fotografie), in de stijl van de benen.
+    // Alle zes hebben een eigen beeld van de RECHTERkant: gemaakte beelden (geen fotografie), in de stijl van de benen.
     // Kant herkennen: handpalm naar je toe en vingers omlaag = duim links in
-    // beeld; handrug naar je toe = duim rechts in beeld.
+    // beeld; handrug naar je toe = duim rechts in beeld. Romp van voren: rechter-
+    // schouder links in beeld; van achteren rechts.
     //
-    // De andere drie wachten nog op hun beeld en gebruiken de lichaamstekening
-    // uit anatomie-data.js, met een band die op de omtrek wordt afgeknipt. Komt
-    // er een beeld, dan volstaat 'foto:' + 'fotoKant:' erbij.
+    // De tekening uit anatomie-data.js blijft staan als terugval, met een band
+    // die op de omtrek wordt afgeknipt. Het beeld wint.
     //
     // De banden staan in beeldcoördinaten (vlak van 1024 x 1536), opgemeten op
     // het silhouet: armen los van de romp vanaf y±500, elleboog ±655, pols
@@ -241,6 +242,8 @@
       sub: '',
       zin: 'Smeer de voorzijde van de schouder en de borst in.',
       arts: 'Pectoralis major; voorste deel deltoideus.',
+      foto: 'smeer-schouder-borst.webp',
+      fotoKant: 'R',
       tekening: {
         soort: 'lichaamsband', aanzicht: 'voor', box: BOX_SCHOUDER_VOOR,
         band: { LEFT: [280, 292, 232, 180], RIGHT: [512, 292, 232, 180] },
@@ -253,6 +256,8 @@
       sub: '',
       zin: 'Smeer de bovenrand van de schouder in, van nek tot schouderkop.',
       arts: 'Trapezius, bovenste deel.',
+      foto: 'smeer-schouder-rand.webp',
+      fotoKant: 'R',
       tekening: {
         soort: 'lichaamsband', aanzicht: 'achter', box: BOX_SCHOUDER_ACHTER,
         band: { LEFT: [300, 238, 212, 135], RIGHT: [512, 238, 212, 135] },
@@ -309,6 +314,8 @@
       sub: '',
       zin: 'Smeer de handpalm en de duimmuis in.',
       arts: 'Duimmuis; adductor pollicis.',
+      foto: 'smeer-hand.webp',
+      fotoKant: 'R',
       tekening: {
         soort: 'lichaamsband', aanzicht: 'voor', box: BOX_HAND,
         band: { LEFT: [170, 748, 180, 88], RIGHT: [674, 748, 180, 88] },
