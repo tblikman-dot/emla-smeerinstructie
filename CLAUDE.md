@@ -68,6 +68,21 @@ gedaan.** Doe het in één keer en met de toetsen ernaast, niet half.
   repo is openbaar; zie `LICENSE`.
 - **Geen operatietechniek.** De gebruiker is revalidatiearts, geen operateur.
 
+## Beelden van arm en schouder
+
+De arts is tevreden over de beenbeelden; arm en schouder horen er precies zo uit
+te zien. Klaar: bovenarm voor, bovenarm achter, onderarm binnenzijde. Nog te
+maken: handpalm en duimmuis, schouder en borst, bovenrand van de schouder.
+
+- **Stijl:** één los lichaamsdeel, gladde warme oranjebruine huid, zacht licht,
+  wit vlak, doorschijnend paarsroze vlak met scherpe rand waar het reliëf
+  doorheen blijft. Geef `smeer-kuit.webp` en `smeer-voet-boven.webp` als voorbeeld.
+- **Altijd de rechterkant.** De app spiegelt voor links. Handpalm naar je toe en
+  vingers omlaag: duim links in beeld. Handrug: duim rechts. Vooraanzicht van de
+  romp: rechterschouder links in beeld. Achteraanzicht: rechts in beeld.
+- **Nakijken per beeld:** kant, vijf vingers, en het vlak klopt met de zin.
+- **Maat:** 470 x 1100 webp voor een hele arm; alleen witte rand eraf.
+
 ## Bij elke wijziging
 
 - **`CACHE_VERSIE` in `sw.js` omhoog.** Altijd. Anders blijven oude bestanden op

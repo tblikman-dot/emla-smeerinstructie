@@ -6,7 +6,7 @@
 // een gedeelde naam zou de ene de bestanden van de andere laten weggooien.
 //
 // Let op bij wijzigen: verhoog CACHE_VERSIE, anders blijven oude bestanden hangen.
-const CACHE_VERSIE = 'emla-v19';
+const CACHE_VERSIE = 'emla-v20';
 
 const APP_BESTANDEN = [
   './',
@@ -25,6 +25,9 @@ const APP_BESTANDEN = [
   './smeer-voet-boven.webp',
   './smeer-voet-binnen.webp',
   './smeer-voet-zool.webp',
+  './smeer-bovenarm-voor.webp',
+  './smeer-bovenarm-achter.webp',
+  './smeer-onderarm-binnen.webp',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',

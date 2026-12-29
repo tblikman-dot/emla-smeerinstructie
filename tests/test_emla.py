@@ -151,9 +151,10 @@ with sync_playwright() as p:
     # hoort hij gespiegeld te staan en bij "beide" twee keer. Spiegelen is
     # makkelijk andersom te krijgen en een gespiegeld briefje is een echte fout,
     # dus dit wordt per regio en per kant nagemeten.
-    # Alleen de negen beenregio's hebben een meegeleverde foto; de zes arm-
-    # en schouderregio's zijn tekeningen en de open plek heeft niets.
-    MET_FOTO = ALLE[:9]
+    # De negen beenregio's en drie armregio's hebben een meegeleverd beeld; de
+    # andere drie armregio's zijn nog tekeningen en de open plek heeft niets.
+    ARM_FOTO = ["Voorzijde bovenarm", "Achterzijde bovenarm", "Binnenzijde onderarm"]
+    MET_FOTO = ALLE[:9] + ARM_FOTO
 
     def spiegelstand():
         return pg.evaluate("""() => [...document.querySelectorAll('#emBlad .em-tekfoto')]
@@ -185,8 +186,8 @@ with sync_playwright() as p:
         kies(pg, naam)
         pg.wait_for_timeout(80)
 
-    check("negen van de zestien regio's hebben een meegeleverde foto",
-          pg.evaluate("() => EMLA.regios.filter(r => r.foto).length") == 9,
+    check("twaalf van de zestien regio's hebben een meegeleverd beeld",
+          pg.evaluate("() => EMLA.regios.filter(r => r.foto).length") == 12,
           "| " + str(pg.evaluate("() => EMLA.regios.filter(r => r.foto).length")))
     # De vijf beenregio's houden hun anatomische tekening als terugval; de foto
     # wint. Voor de drie voeten is de tekening helemaal weg: die waren eigen
@@ -194,8 +195,8 @@ with sync_playwright() as p:
     check("de drie voeten hebben geen eigen schets meer",
           pg.evaluate("""() => EMLA.regios
               .filter(r => r.id.indexOf('voet') === 0 && r.tekening).length""") == 0)
-    check("acht beelden tonen de rechterkant",
-          pg.evaluate("() => EMLA.regios.filter(r => r.fotoKant === 'R').length") == 8,
+    check("elf beelden tonen de rechterkant",
+          pg.evaluate("() => EMLA.regios.filter(r => r.fotoKant === 'R').length") == 11,
           "| " + str(pg.evaluate("() => EMLA.regios.filter(r => r.fotoKant === 'R').length")))
     # Een zoolaanzicht is het spiegelbeeld van een bovenaanzicht; deze foto toont
     # daardoor als enige de linkervoet. Gelijktrekken met de rest is een fout.
@@ -224,22 +225,22 @@ with sync_playwright() as p:
           pg.evaluate("""() => EMLA.regios
               .filter(r => r.tekening && r.tekening.soort === 'schets').length""") == 0)
 
-    # ---- arm en schouder: tekeningen, met de juiste kant ----
-    # Geen foto's; deze zes gebruiken de lichaamsomtrek met een band erover.
+    # ---- arm en schouder: de juiste kant ----
+    # Drie met een eigen beeld, drie nog als band op de lichaamsomtrek.
     # Het keuzescherm staat in drie groepen.
     check("drie groepen op het keuzescherm",
           pg.evaluate("""() => [...document.querySelectorAll('.em-groepkop')]
               .map(h => h.textContent)""") == ["Benen", "Arm en schouder", "Ergens anders"])
-    check("zes armregio's, allemaal als tekening",
+    check("zes armregio's, drie met een eigen beeld en drie als tekening",
           pg.evaluate("""() => EMLA.regios.filter(r => r.groep === 'arm').length""") == 6
           and pg.evaluate("""() => EMLA.regios.filter(r => r.groep === 'arm'
-              && r.tekening && !r.foto).length""") == 6)
+              && r.tekening && !r.foto).length""") == 3)
 
     # De kant is hier hard getoetst, niet afgeleid uit de data. Redenering: bij
     # een vooraanzicht kijk je de patiënt aan, dus rechts van de patiënt is
     # links in beeld; bij een achteraanzicht wijzen jullie dezelfde kant op en
     # is rechts gewoon rechts in beeld. De banden staan in beeldcoördinaten
-    # (bovenarm: x=190 beeld-links, x=664 beeld-rechts), dus de x van de
+    # (hand: x=170 beeld-links, x=674 beeld-rechts; schouderrand: 300 en 512), dus de x van de
     # getekende rechthoek verraadt welke kant oplicht.
     def band_x(naam):
         return pg.evaluate("""(n) => {
@@ -255,30 +256,41 @@ with sync_playwright() as p:
             ".em-kant", has_text=knop).click()
         pg.wait_for_timeout(150)
 
-    kies(pg, "Voorzijde bovenarm")                     # vooraanzicht
+    kies(pg, "Handpalm en duimmuis")                     # vooraanzicht
     pg.wait_for_timeout(150)
-    check("bovenarm voor, beide: twee banden",
-          band_x("Voorzijde bovenarm") == [190, 664],
-          "| " + str(band_x("Voorzijde bovenarm")))
-    zet_kant("Voorzijde bovenarm", "Rechts")
-    check("bovenarm voor, rechts: de band staat links in beeld",
-          band_x("Voorzijde bovenarm") == [190], "| " + str(band_x("Voorzijde bovenarm")))
-    zet_kant("Voorzijde bovenarm", "Links")
-    check("bovenarm voor, links: de band staat rechts in beeld",
-          band_x("Voorzijde bovenarm") == [664], "| " + str(band_x("Voorzijde bovenarm")))
-    kies(pg, "Voorzijde bovenarm")
+    check("handpalm, beide: twee banden",
+          band_x("Handpalm en duimmuis") == [170, 674],
+          "| " + str(band_x("Handpalm en duimmuis")))
+    zet_kant("Handpalm en duimmuis", "Rechts")
+    check("handpalm, rechts: de band staat links in beeld",
+          band_x("Handpalm en duimmuis") == [170], "| " + str(band_x("Handpalm en duimmuis")))
+    zet_kant("Handpalm en duimmuis", "Links")
+    check("handpalm, links: de band staat rechts in beeld",
+          band_x("Handpalm en duimmuis") == [674], "| " + str(band_x("Handpalm en duimmuis")))
+    kies(pg, "Handpalm en duimmuis")
     pg.wait_for_timeout(100)
 
-    kies(pg, "Achterzijde bovenarm")                   # achteraanzicht
+    kies(pg, "Bovenrand van de schouder")                   # achteraanzicht
     pg.wait_for_timeout(150)
-    zet_kant("Achterzijde bovenarm", "Rechts")
-    check("bovenarm achter, rechts: de band staat rechts in beeld",
-          band_x("Achterzijde bovenarm") == [664], "| " + str(band_x("Achterzijde bovenarm")))
-    zet_kant("Achterzijde bovenarm", "Links")
-    check("bovenarm achter, links: de band staat links in beeld",
-          band_x("Achterzijde bovenarm") == [190], "| " + str(band_x("Achterzijde bovenarm")))
-    kies(pg, "Achterzijde bovenarm")
+    zet_kant("Bovenrand van de schouder", "Rechts")
+    check("schouderrand, rechts: de band staat rechts in beeld",
+          band_x("Bovenrand van de schouder") == [512], "| " + str(band_x("Bovenrand van de schouder")))
+    zet_kant("Bovenrand van de schouder", "Links")
+    check("schouderrand, links: de band staat links in beeld",
+          band_x("Bovenrand van de schouder") == [300], "| " + str(band_x("Bovenrand van de schouder")))
+    kies(pg, "Bovenrand van de schouder")
     pg.wait_for_timeout(100)
+
+    # Hard getoetst, niet afgeleid uit de data: de drie armbeelden tonen de
+    # rechterarm, dus rechts staat ongespiegeld en links gespiegeld.
+    for naam in ARM_FOTO:
+        kies(pg, naam)
+        for knop, moet in (("Rechts", False), ("Links", True)):
+            zet_kant(naam, knop)
+            check(naam + " (beeld), " + knop.lower(), spiegelstand() == [moet],
+                  "| " + str(spiegelstand()))
+        kies(pg, naam)
+        pg.wait_for_timeout(100)
 
     # kiezen, kant wisselen
     kies(pg, "Voorzijde bovenbeen")
@@ -422,7 +434,7 @@ with sync_playwright() as p:
     pg3.fill("#emTijd", "14:30")
     pg3.wait_for_timeout(350)
     beelden = pg3.locator("#emBlad .em-tekfoto").count()
-    check("eenzijdig geeft één beeld per regio met foto", beelden == 9, "| " + str(beelden))
+    check("eenzijdig geeft één beeld per regio met foto", beelden == 12, "| " + str(beelden))
     pg3.emulate_media(media="print")
     pg3.wait_for_timeout(200)
     h1 = pg3.evaluate("document.body.scrollHeight")

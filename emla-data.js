@@ -221,10 +221,14 @@
     // schrappen of aanvullen wat niet klopt. De spiernamen staan alleen bij
     // 'arts' (keuzescherm), nooit op het briefje.
     //
-    // Geen eigen foto's van de armen; deze regio's gebruiken de lichaams-
-    // tekening uit anatomie-data.js, met een band die op de omtrek wordt
-    // afgeknipt — zoals de beenregio's vóór de foto's. Komen er armfoto's,
-    // dan volstaat 'foto:' + 'fotoKant:' erbij, net als bij de benen.
+    // Bovenarm voor, bovenarm achter en onderarm hebben een eigen beeld van de
+    // RECHTERarm: gemaakte beelden (geen fotografie), in de stijl van de benen.
+    // Kant herkennen: handpalm naar je toe en vingers omlaag = duim links in
+    // beeld; handrug naar je toe = duim rechts in beeld.
+    //
+    // De andere drie wachten nog op hun beeld en gebruiken de lichaamstekening
+    // uit anatomie-data.js, met een band die op de omtrek wordt afgeknipt. Komt
+    // er een beeld, dan volstaat 'foto:' + 'fotoKant:' erbij.
     //
     // De banden staan in beeldcoördinaten (vlak van 1024 x 1536), opgemeten op
     // het silhouet: armen los van de romp vanaf y±500, elleboog ±655, pols
@@ -261,6 +265,8 @@
       sub: '',
       zin: 'Smeer de voorzijde van de bovenarm in, van schouder tot elleboog.',
       arts: 'Biceps en brachialis.',
+      foto: 'smeer-bovenarm-voor.webp',
+      fotoKant: 'R',
       tekening: {
         soort: 'lichaamsband', aanzicht: 'voor', box: BOX_ARM_BOVEN,
         band: { LEFT: [190, 500, 170, 158], RIGHT: [664, 500, 170, 158] },
@@ -273,6 +279,8 @@
       sub: '',
       zin: 'Smeer de achterzijde van de bovenarm in, van schouder tot elleboog.',
       arts: 'Triceps.',
+      foto: 'smeer-bovenarm-achter.webp',
+      fotoKant: 'R',
       tekening: {
         soort: 'lichaamsband', aanzicht: 'achter', box: BOX_ARM_BOVEN,
         band: { LEFT: [190, 500, 170, 158], RIGHT: [664, 500, 170, 158] },
@@ -287,6 +295,8 @@
       // van de onderarm naar voren; vandaar het vooraanzicht.
       zin: 'Smeer de binnenzijde van de onderarm in, van elleboog tot pols.',
       arts: 'Pols- en vingerbuigers; pronator teres.',
+      foto: 'smeer-onderarm-binnen.webp',
+      fotoKant: 'R',
       tekening: {
         soort: 'lichaamsband', aanzicht: 'voor', box: BOX_ARM_ONDER,
         band: { LEFT: [180, 658, 170, 90], RIGHT: [674, 658, 170, 90] },

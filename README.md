@@ -6,7 +6,7 @@ print het als A4 of als pdf. Er is ook een versie als platte tekst om in het
 dossier te plakken.
 
 Er zijn vijftien vaste regio's: negen voor de benen (met foto's) en zes voor arm
-en schouder (tekeningen op de lichaamsomtrek). Daarnaast is er een open plek,
+en schouder (drie met een eigen beeld, drie nog als tekening op de lichaamsomtrek). Daarnaast is er een open plek,
 **Andere locatie**: daar zet je
 zelf een foto in — camera of bestand — en markeer je erop waar de crème moet
 komen. Die foto blijft op je eigen toestel.
